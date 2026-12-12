@@ -1,0 +1,27 @@
+package bortman.co.casiomcp.dto
+
+data class WorkoutSummaryDto(
+    val workoutUid: String,
+    val workoutDate: String,
+    val startTime: String,
+    val endTime: String?,
+    val sportType: String,
+    val title: String,
+    val durationSeconds: Int,
+    val caloriesKcal: Int,
+    val distanceMeters: Int?,
+    val avgPaceSecPerKm: Int?,
+    val avgCadenceSpm: Int?,
+    val steps: Int?,
+    val hrMinBpm: Int?,
+    val hrAvgBpm: Int?,
+    val hrMaxBpm: Int?,
+    val cardioLoad: Int?,
+    val cardioLoadStatus: String?,
+    val carbsPct: Int?,
+    val fatPct: Int?,
+    val proteinPct: Int?,
+    val hrZones: List<WorkoutHrZoneDto>,
+    val lapCount: Int,
+    val updatedAt: String,
+)

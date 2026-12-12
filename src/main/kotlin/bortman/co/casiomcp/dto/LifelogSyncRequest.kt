@@ -1,6 +1,7 @@
-package bortman.co.casiomcp.model
+package bortman.co.casiomcp.dto
 
 import jakarta.validation.Valid
+import jakarta.validation.constraints.DecimalMin
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
@@ -19,7 +20,7 @@ data class LifelogSyncRequest(
     @field:Min(0)
     val steps: Int = 0,
     @field:Min(0)
-    val stepGoal: Int = 0,
+    val stepGoal: Int? = 0,
     @field:Min(0)
     val distanceMeters: Int? = null,
     @field:Min(0)
@@ -38,8 +39,8 @@ data class LifelogSyncRequest(
     @field:Min(25)
     @field:Max(250)
     val restingHrBpm: Int? = null,
-    @field:Min(0)
-    val cardioLoad: Int? = null,
+    @field:DecimalMin("0.0")
+    val cardioLoad: Double? = null,
     val cardioLoadStatus: String? = null,
     val hourlySteps: List<Int> = emptyList(),
     @field:Valid
@@ -118,27 +119,4 @@ data class NightlyRecoverySyncDto(
     @field:Min(1)
     val hrvRmssdMs: Int? = null,
     val breathingRatePerMin: Double? = null,
-)
-
-data class LifelogSyncResponse(
-    val reportDate: String,
-    val dumpSha256: String,
-    val deduplicated: Boolean,
-    val steps: Int,
-    val caloriesKcal: Int,
-    val heartRateSamplesStored: Int,
-    val hasSleep: Boolean,
-    val hasRecovery: Boolean,
-)
-
-data class HealthCheckResponse(
-    val status: String,
-    val database: String,
-    val storedDays: Int,
-    val lastSyncAt: String?,
-)
-
-data class ApiErrorResponse(
-    val error: String,
-    val message: String,
 )

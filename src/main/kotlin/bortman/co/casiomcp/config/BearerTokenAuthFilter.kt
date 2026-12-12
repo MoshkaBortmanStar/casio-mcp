@@ -58,16 +58,12 @@ class BearerTokenAuthFilter(
 
     private fun requiresAuthentication(request: HttpServletRequest): Boolean {
         val path = request.requestURI
-        if (request.method.equals("GET", ignoreCase = true) && path == PUBLIC_HEALTH_PATH) {
-            return false
+        return when {
+            request.method.equals("GET", ignoreCase = true) && path == PUBLIC_HEALTH_PATH -> false
+            path == API_ROOT || path.startsWith(API_PREFIX) -> true
+            properties.auth.protectMcp && (path == MCP_ENDPOINT || path.startsWith("$MCP_ENDPOINT/")) -> true
+            else -> false
         }
-        if (path.startsWith(API_PREFIX)) {
-            return true
-        }
-        if (properties.auth.protectMcp && (path == MCP_ENDPOINT || path.startsWith("$MCP_ENDPOINT/"))) {
-            return true
-        }
-        return false
     }
 
     private fun extractBearerToken(request: HttpServletRequest): String? {
@@ -99,6 +95,7 @@ class BearerTokenAuthFilter(
 
     companion object {
         private const val PUBLIC_HEALTH_PATH = "/casio/api/v1/health"
+        private const val API_ROOT = "/casio/api"
         private const val API_PREFIX = "/casio/api/"
         private const val MCP_ENDPOINT = "/casio/mcp"
         private const val BEARER_PREFIX = "Bearer "

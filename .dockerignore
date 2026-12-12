@@ -1,0 +1,10 @@
+.gradle
+build
+data
+Dockerfile
+.dockerignore
+.idea
+.kotlin
+.git
+deploy
+*.log

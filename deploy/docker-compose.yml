@@ -1,0 +1,23 @@
+services:
+  casio-mcp:
+    image: casio-mcp:1.0
+    container_name: casio-mcp
+    user: "${APP_UID}:${APP_GID}"
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - "/var/lib/casio-mcp:/data"
+    environment:
+      TMPDIR: "/tmp"
+      CASIOMCP_BIND_ADDRESS: "0.0.0.0"
+      CASIOMCP_PORT: "8081"
+      CASIOMCP_DB_PATH: "/data/casio.db"
+      CASIOMCP_TOKEN_SHA256: "${CASIOMCP_TOKEN_SHA256:?CASIOMCP_TOKEN_SHA256 must be set to a 64-char SHA-256 hex digest}"
+      CASIOMCP_PROTECT_MCP: "${CASIOMCP_PROTECT_MCP:-false}"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
